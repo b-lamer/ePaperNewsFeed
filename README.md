@@ -15,5 +15,7 @@ This will likely only work on the [seeed studio 7.5" epaper display](https://www
 
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ## Example
+Here is how it looks on the seeed Studio's 7.5" ePaper display. No cords needed besides very rarely charging the battery.
 <br>
+<img width="1458" height="1080" alt="image0 (1)" src="https://github.com/user-attachments/assets/2f87b6ea-89a0-4c24-ae9e-67131a74949c" />
 <br>
