@@ -28,7 +28,7 @@ void setup() {
   epaper.begin();
   delay(8000);
 
-  wifiMulti.addAP("SSID", "password");
+  wifiMulti.addAP("SSID", "Password");
 }
 
 void loop() {
@@ -54,11 +54,14 @@ void loop() {
 
   Article articles[artCount];
   int startIndex = payload.indexOf("<item>") + 6;
-  for (int i = 0; i < artCount; i++) {
+  for (int i = 0; i < artCount;){
     int endIndex = payload.indexOf("</item>", startIndex);
-    articles[i] = {payload.substring(payload.indexOf("<title>", startIndex) + 7, payload.indexOf("</title>", startIndex)), payload.substring(payload.indexOf("<description>", startIndex) + 22, payload.indexOf("[...]", startIndex)) };
+    if(payload.substring(payload.indexOf("<dc:creator>", startIndex) + 12, payload.indexOf("<dc:creator>", startIndex) + 24) != "Sponsored by"){ //Filters out sponsored articles
+      articles[i] = {payload.substring(payload.indexOf("<title>", startIndex) + 7, payload.indexOf("</title>", startIndex)), payload.substring(payload.indexOf("<description>", startIndex) + 22, payload.indexOf("[...]", startIndex)) };
+      box(20, epaper.height() / artCount * i + padding, articles[i]);
+      i++;
+    }
     startIndex = endIndex + 7;
-    box(20, epaper.height() / artCount * i + padding, articles[i]);
   }
 
   Serial.print("[HTTP] begin column 2...\n");
@@ -83,8 +86,7 @@ void loop() {
     http.end();
   }
   epaper.update();
-  delay(100000);
-  ESP.deepSleep(3600e6);
+  ESP.deepSleep(3600e6); // Sleeps for 1 hr (Measured in microseconds)
 }
 
 void wrap(String words, int maxwidth, int x, int y) {
@@ -112,11 +114,12 @@ void wrap(String words, int maxwidth, int x, int y) {
 }
 
 void box(int x, int y, const Article& article) {
-  epaper.drawRoundRect(x, y, epaper.width()/2-40, epaper.height() / artCount - padding * 2, 10, TFT_BLACK);
+  int boxWidth = epaper.width()/2-40;
+  epaper.drawRoundRect(x, y, boxWidth, epaper.height() / artCount - padding * 2, 10, TFT_BLACK);
   epaper.setCursor(x + 5, y + 10);
   epaper.setTextFont(4);
-  wrap(article.title, epaper.width()/2-40, x + 5, 0);
-  epaper.drawFastHLine(x, epaper.getCursorY() - epaper.fontHeight(), epaper.width()/2-40, TFT_BLACK);
-  wrap(article.desc, epaper.width()/2-40, x + 5, 0);
+  wrap(article.title, boxWidth, x + 5, 0);
+  epaper.drawFastHLine(x, epaper.getCursorY() - epaper.fontHeight(), boxWidth, TFT_BLACK);
+  wrap(article.desc, boxWidth, x + 5, 0);
   epaper.update();
 }
