@@ -1,7 +1,7 @@
 ## Overview
 This gets BleepingComputer news articles and CISA KEV's (Known Exploited Vulnerabilities) and prints them out in 2 columns on an arduino epaper display. Updates hourly, turns off between updates to save battery and have a clean reset.<br>
 <br>
-This will likely only work on the [seeed studio 7.5" epaper display](https://www.seeedstudio.com/XIAO-7-5-ePaper-Panel-p-6416.html?srsltid=AfmBOooSh9fRKcHceLUfRFF2jxdQrHNs_HA2Ys6neEd3Rk_9zRFfFAYr) due to driver differences, so if you can work through that you may be able to get it working on other devices. <br>
+This will likely only work on the [seeed studio 7.5" epaper display](https://www.seeedstudio.com/XIAO-7-5-ePaper-Panel-p-6416.html?srsltid=AfmBOooSh9fRKcHceLUfRFF2jxdQrHNs_HA2Ys6neEd3Rk_9zRFfFAYr) due to the driver specifying that board. If you can work through that you may be able to get it working on other devices. Besides the board specific code, it should (hypothetically) work on any TFT_eSPI board. <br>
 
 [This article](https://wiki.seeedstudio.com/xiao_075inch_epaper_panel_arduino/) should be consulted before trying to set up this specific board. If you'd rather not, these steps are needed:
 * Install Arduino IDE
