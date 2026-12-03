@@ -1,3 +1,7 @@
+#include <TFT_eSPI.h>
+
+#include <TFT_eSPI.h>
+
 #include <Arduino.h>
 #include <WiFi.h>
 #include <WiFiMulti.h>
@@ -33,7 +37,7 @@ void setup() {
 
 void loop() {
   epaper.fillScreen(TFT_WHITE);
-  epaper.drawFastVLine(epaper.width() / 2, padding + 5, epaper.height() - padding - 5, TFT_BLACK);
+  epaper.drawFastVLine(epaper.width() / 2, padding + 5, epaper.height() - padding * 2 - 10, TFT_BLACK);
   String payload = "";
   if ((wifiMulti.run() == WL_CONNECTED)) {
     Serial.print("[HTTP] begin...\n");
@@ -86,6 +90,7 @@ void loop() {
     http.end();
   }
   epaper.update();
+  delay(100000);
   ESP.deepSleep(3600e6); // Sleeps for 1 hr (Measured in microseconds)
 }
 
